@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.HostFiltering;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 
-namespace AspNetCore.Tor;
+namespace Virsimo.Tor;
 
 
 // Adds the .onion address to the host filtering allow list, and tells the options

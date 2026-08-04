@@ -1,4 +1,4 @@
-namespace AspNetCore.Tor;
+namespace Virsimo.Tor;
 
 internal class TorResponse
 {

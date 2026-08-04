@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AspNetCore.Tor.Tests;
+namespace Virsimo.Tor.Tests;
 
 // Drives a real Kestrel host through RunOverTorAsync against a stubbed control port.
 public class HiddenServiceLifecycleTests

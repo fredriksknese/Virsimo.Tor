@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace AspNetCore.Tor.Tests;
+namespace Virsimo.Tor.Tests;
 
 // Stands in for the Tor daemon's control port, so the hidden service lifecycle can be
 // tested without a running Tor.

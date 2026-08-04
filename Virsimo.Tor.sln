@@ -3,11 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspNetCore.Tor", "src\AspNetCore.Tor\AspNetCore.Tor.csproj", "{3283BB06-AC26-400B-AB3A-2635DB080786}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Virsimo.Tor", "src\Virsimo.Tor\Virsimo.Tor.csproj", "{3283BB06-AC26-400B-AB3A-2635DB080786}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HiddenServiceSample", "samples\HiddenServiceSample\HiddenServiceSample.csproj", "{4D2E54AE-C702-4F01-B510-270EBCB3DE92}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspNetCore.Tor.Tests", "tests\AspNetCore.Tor.Tests\AspNetCore.Tor.Tests.csproj", "{851CC8D8-FAF0-414C-9FF6-B4FE0355B037}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Virsimo.Tor.Tests", "tests\Virsimo.Tor.Tests\Virsimo.Tor.Tests.csproj", "{851CC8D8-FAF0-414C-9FF6-B4FE0355B037}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TorHttpClientSample", "samples\TorHttpClientSample\TorHttpClientSample.csproj", "{5049E5AE-AF8A-4A68-903E-0717A224E711}"
 EndProject

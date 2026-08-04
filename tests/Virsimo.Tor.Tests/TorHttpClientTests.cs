@@ -3,7 +3,7 @@ using System.Net.Sockets;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AspNetCore.Tor.Tests;
+namespace Virsimo.Tor.Tests;
 
 // Verifies that requests really leave through the SOCKS proxy, with the .onion name
 // handed to the proxy rather than resolved locally.

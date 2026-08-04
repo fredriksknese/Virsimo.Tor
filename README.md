@@ -1,6 +1,6 @@
-# AspNetCore.Tor
+# Virsimo.Tor
 
-> **Preview — `0.1.0-preview.1`.** The API may still change between preview releases.
+> **Pre-1.0 — `0.2.0`.** The API may still change before 1.0.
 
 Publish an ASP.NET Core app as a **Tor hidden service**, and call other `.onion` services from it.
 
@@ -102,7 +102,7 @@ running.
 ## Install
 
 ```bash
-dotnet add package AspNetCore.Tor --prerelease
+dotnet add package Virsimo.Tor
 ```
 
 ## Quick start
@@ -136,7 +136,7 @@ dotnet user-secrets set "TorHttpOptions:ControlPassword" "your-password"
 Run it, and the log line tells you the address:
 
 ```text
-info: AspNetCore.Tor.TorService[0]
+info: Virsimo.Tor.TorService[0]
       Tor service started at http://abcdef...xyz.onion -> 127.0.0.1:52431
 ```
 
@@ -247,7 +247,7 @@ You can also construct it directly, without dependency injection. The parameterl
 constructor uses Tor's default location, `127.0.0.1:9050`:
 
 ```csharp
-using AspNetCore.Tor;
+using Virsimo.Tor;
 
 TorHttpClient tor = new();
 var result = await tor.GetStringAsync("http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion");
@@ -293,7 +293,7 @@ There is also `services.AddTorHttpClient<TClient>()` for an `IHttpClientFactory`
 ```bash
 dotnet build
 dotnet test
-dotnet pack src/AspNetCore.Tor -c Release
+dotnet pack src/Virsimo.Tor -c Release
 ```
 
 The test suite covers the control protocol parser, the `.onion` restriction, and the full hidden service lifecycle against a stubbed control port and a stubbed SOCKS5 proxy — no Tor daemon required.

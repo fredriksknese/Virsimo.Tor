@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Primitives;
 
-namespace AspNetCore.Tor;
+namespace Virsimo.Tor;
 
 
 // The .onion address of the running hidden service, published to the rest of the app

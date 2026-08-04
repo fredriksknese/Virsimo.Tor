@@ -1,4 +1,4 @@
-namespace AspNetCore.Tor;
+namespace Virsimo.Tor;
 
 // Rejects any request that is not addressed to a .onion host, so a wrong or
 // attacker-supplied URL cannot quietly leave the hidden service network through

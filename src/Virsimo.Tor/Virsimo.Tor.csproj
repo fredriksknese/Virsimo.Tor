@@ -9,14 +9,14 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Package">
-    <PackageId>AspNetCore.Tor</PackageId>
-    <Version>0.1.0-preview.1</Version>
+    <PackageId>Virsimo.Tor</PackageId>
+    <Version>0.2.0</Version>
     <Authors>fredriksknese</Authors>
     <Description>Publish an ASP.NET Core app as a Tor hidden service, and call other .onion services from it. Registers the hidden service over Tor's control port at startup, fixes up host filtering so the .onion Host header is accepted, and provides an HttpClient that only talks to .onion addresses through Tor's SOCKS proxy.</Description>
     <PackageTags>tor;onion;hidden-service;aspnetcore;socks5;privacy;anonymity</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/fredriksknese/AspNetCore.Tor</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/fredriksknese/AspNetCore.Tor</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/fredriksknese/Virsimo.Tor</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/fredriksknese/Virsimo.Tor</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 
@@ -36,7 +36,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="AspNetCore.Tor.Tests" />
+    <InternalsVisibleTo Include="Virsimo.Tor.Tests" />
   </ItemGroup>
 
 </Project>

@@ -5,7 +5,7 @@
 //
 // Only needs Tor's SocksPort (9050); no control port and no password.
 
-using AspNetCore.Tor;
+using Virsimo.Tor;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 

@@ -1,7 +1,7 @@
 using System.Text;
-using AspNetCore.Tor;
+using Virsimo.Tor;
 
-namespace AspNetCore.Tor.Tests;
+namespace Virsimo.Tor.Tests;
 
 // Covers the Tor control protocol reply format: mid lines ('-'), data blocks ('+')
 // with dot-stuffing, and the final line (' '). See control-spec section 2.3.

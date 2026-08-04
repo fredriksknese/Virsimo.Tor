@@ -1,7 +1,7 @@
 using System.Net;
 using Microsoft.Extensions.Options;
 
-namespace AspNetCore.Tor;
+namespace Virsimo.Tor;
 
 /// <summary>
 /// An <see cref="HttpClient"/> that reaches <c>.onion</c> addresses by routing every

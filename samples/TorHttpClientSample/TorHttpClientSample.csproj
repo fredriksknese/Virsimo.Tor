@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\AspNetCore.Tor\AspNetCore.Tor.csproj" />
+    <ProjectReference Include="..\..\src\Virsimo.Tor\Virsimo.Tor.csproj" />
   </ItemGroup>
 
   <ItemGroup>

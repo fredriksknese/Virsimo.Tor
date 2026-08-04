@@ -1,4 +1,4 @@
-namespace AspNetCore.Tor;
+namespace Virsimo.Tor;
 
 /// <summary>
 /// Settings for talking to the local Tor daemon. Bound from the <c>TorHttpOptions</c>

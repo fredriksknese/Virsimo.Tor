@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
-    <AssemblyName>AspNetCore.Tor.Tests</AssemblyName>
+    <AssemblyName>Virsimo.Tor.Tests</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\AspNetCore.Tor\AspNetCore.Tor.csproj" />
+    <ProjectReference Include="..\..\src\Virsimo.Tor\Virsimo.Tor.csproj" />
   </ItemGroup>
 
   <ItemGroup>

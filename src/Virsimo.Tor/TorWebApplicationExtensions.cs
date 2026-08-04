@@ -1,4 +1,4 @@
-using AspNetCore.Tor;
+using Virsimo.Tor;
 using Microsoft.AspNetCore.HostFiltering;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.Extensions.Options;

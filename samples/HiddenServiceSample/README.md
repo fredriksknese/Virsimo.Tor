@@ -13,7 +13,7 @@ dotnet run
 The log prints the address:
 
 ```text
-info: AspNetCore.Tor.TorService[0]
+info: Virsimo.Tor.TorService[0]
       Tor service started at http://abcdef...xyz.onion -> 127.0.0.1:52431
 ```
 

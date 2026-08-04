@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.Extensions.Options;
 
-namespace AspNetCore.Tor;
+namespace Virsimo.Tor;
 
 
 internal class TorService(

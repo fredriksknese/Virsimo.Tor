@@ -1,4 +1,4 @@
-using AspNetCore.Tor;
+using Virsimo.Tor;
 
 namespace Microsoft.Extensions.DependencyInjection;
 

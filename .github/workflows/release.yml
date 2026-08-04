@@ -22,7 +22,7 @@ jobs:
         run: dotnet test -c Release
 
       - name: Pack
-        run: dotnet pack src/AspNetCore.Tor -c Release -o artifacts
+        run: dotnet pack src/Virsimo.Tor -c Release -o artifacts
 
       - name: Push to NuGet
         run: >

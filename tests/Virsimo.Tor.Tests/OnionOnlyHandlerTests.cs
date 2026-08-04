@@ -1,4 +1,4 @@
-namespace AspNetCore.Tor.Tests;
+namespace Virsimo.Tor.Tests;
 
 // The .onion restriction is what keeps a wrong or hostile URL from leaving the hidden
 // service network through Tor's exit nodes, so the edge cases matter.
