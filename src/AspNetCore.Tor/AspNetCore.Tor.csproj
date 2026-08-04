@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Package">
+    <PackageId>AspNetCore.Tor</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>fredriksknese</Authors>
+    <Description>Publish an ASP.NET Core app as a Tor hidden service, and call other .onion services from it. Registers the hidden service over Tor's control port at startup, fixes up host filtering so the .onion Host header is accepted, and provides an HttpClient that only talks to .onion addresses through Tor's SOCKS proxy.</Description>
+    <PackageTags>tor;onion;hidden-service;aspnetcore;socks5;privacy;anonymity</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/fredriksknese/AspNetCore.Tor</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/fredriksknese/AspNetCore.Tor</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Symbols and source link">
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AspNetCore.Tor.Tests" />
+  </ItemGroup>
+
+</Project>

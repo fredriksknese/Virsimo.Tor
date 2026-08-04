@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0-preview.1] - 2026-08-04
+
+First preview. The API may still change between preview releases.
+
+### Added
+
+- `builder.AddTorService()` — publishes the application as a Tor hidden service:
+  authenticates to the control port, issues `ADD_ONION` at startup and `DEL_ONION`
+  on shutdown.
+- `app.RunOverTorAsync()` — serves only over Tor, on a random loopback port.
+- `services.AddTorHttpClient()` — registers `TorHttpClient`, an `HttpClient` that
+  routes through Tor's SOCKS proxy and, by default, refuses any host that is not
+  `.onion`.
+- `services.AddTorHttpClient<TClient>()` — the same proxy and restriction for an
+  `IHttpClientFactory` typed client.
+- The `.onion` address is added to `HostFilteringOptions.AllowedHosts` at runtime,
+  so requests over Tor are no longer answered with
+  `Bad Request - Invalid Hostname`.
+- The published port is read from `IServerAddressesFeature` after startup, so the
+  hidden service always points at the port the application actually bound.
+- Tor control protocol replies are parsed per control-spec §2.3: `-` continuation
+  lines, `+` data blocks with dot-stuffing, and `6xx` asynchronous events skipped.
