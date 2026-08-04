@@ -110,8 +110,6 @@ dotnet add package AspNetCore.Tor --prerelease
 Copy this into `Program.cs` — it's a complete, working hidden service:
 
 ```csharp
-using AspNetCore.Tor;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Publishes this app as a hidden service and allows its .onion Host header.
@@ -123,7 +121,6 @@ builder.Services.AddTorHttpClient();
 var app = builder.Build();
 
 app.MapGet("/", () => "Hello from a Tor hidden service!");
-app.MapGet("/fetch", (TorHttpClient tor, string url) => tor.GetStringAsync(url));
 
 // Serves only over Tor: binds one random loopback port, nothing else.
 await app.RunOverTorAsync();
