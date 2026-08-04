@@ -243,8 +243,15 @@ Throws `InvalidOperationException` if `AddTorService()` was not called.
 
 Registers `TorHttpClient` — a real `HttpClient` subclass — as a singleton. Every request goes through Tor's SOCKS proxy, with the `.onion` hostname handed to Tor rather than resolved locally.
 
+You can also construct it directly, without dependency injection. The parameterless
+constructor uses Tor's default location, `127.0.0.1:9050`:
+
 ```csharp
-app.MapGet("/peer", (TorHttpClient tor) => tor.GetStringAsync("http://example.onion/"));
+using AspNetCore.Tor;
+
+TorHttpClient tor = new();
+var result = await tor.GetStringAsync("http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion");
+Console.WriteLine(result);
 ```
 
 By default it throws `HttpRequestException` for any host that is not `.onion`, so a wrong or attacker-supplied URL cannot leave the hidden service network through an exit node. Lift it deliberately:

@@ -19,6 +19,8 @@ First preview. The API may still change between preview releases.
   `.onion`.
 - `services.AddTorHttpClient<TClient>()` — the same proxy and restriction for an
   `IHttpClientFactory` typed client.
+- `new TorHttpClient()` — a parameterless constructor using Tor's default location,
+  `127.0.0.1:9050`, for use without dependency injection.
 - The `.onion` address is added to `HostFilteringOptions.AllowedHosts` at runtime,
   so requests over Tor are no longer answered with
   `Bad Request - Invalid Hostname`.

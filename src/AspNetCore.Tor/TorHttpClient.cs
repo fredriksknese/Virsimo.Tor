@@ -15,6 +15,14 @@ namespace AspNetCore.Tor;
 /// </remarks>
 public class TorHttpClient : HttpClient
 {
+    /// <summary>
+    /// Creates a client for a Tor daemon in its default location, <c>127.0.0.1:9050</c>,
+    /// restricted to <c>.onion</c> addresses.
+    /// </summary>
+    public TorHttpClient() : this(new TorHttpOptions())
+    {
+    }
+
     /// <summary>Creates a client from configured options.</summary>
     /// <param name="options">The Tor options, normally supplied by dependency injection.</param>
     public TorHttpClient(IOptions<TorHttpOptions> options) : this(options.Value)

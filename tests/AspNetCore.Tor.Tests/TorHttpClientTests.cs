@@ -160,6 +160,31 @@ public class TorHttpClientTests : IDisposable
     }
 
     [Fact]
+    public void Defaults_to_the_standard_tor_location()
+    {
+        // The parameterless constructor is the no-dependency-injection entry point, so
+        // its defaults have to match a stock Tor install.
+        using var client = new TorHttpClient();
+        var defaults = new TorHttpOptions();
+
+        Assert.Equal("127.0.0.1", defaults.SocksHost);
+        Assert.Equal(9050, defaults.SocksPort);
+        Assert.True(defaults.OnionOnly);
+        Assert.Equal(defaults.Timeout, client.Timeout);
+    }
+
+    [Fact]
+    public async Task Refuses_clearnet_by_default_when_constructed_directly()
+    {
+        using var client = new TorHttpClient();
+
+        var error = await Assert.ThrowsAsync<HttpRequestException>(
+            () => client.GetStringAsync("https://example.com/"));
+
+        Assert.Contains("not a .onion address", error.Message);
+    }
+
+    [Fact]
     public void Is_an_HttpClient_and_honours_the_configured_timeout()
     {
         using var client = CreateClient();
