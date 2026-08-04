@@ -13,14 +13,91 @@ It also fixes the thing that bites everyone the first time: ASP.NET Core's host 
 ## Requirements
 
 - .NET 11
-- A running Tor daemon with the control port enabled
+- A running Tor daemon with the control port enabled — see [Setting up Tor](#setting-up-tor)
+
+## Setting up Tor
+
+Tor will not accept control connections until you enable the control port and give it a
+password hash. This is a one-time setup on the machine running Tor.
+
+### 1. Generate the password hash
+
+Tor stores a salted hash of the password, never the password itself. Generate one with
+Tor's own binary:
+
+```bash
+tor --hash-password "your-password"
+```
+
+It prints a single line — that is the hash, not your password:
 
 ```text
-# torrc
+16:872860B76453A77D60CA2BB8C1A7042072093276A3D701AD684053EC4C
+```
+
+Finding the binary:
+
+| Platform | Command |
+| --- | --- |
+| Debian/Ubuntu (`apt install tor`) | `tor --hash-password "your-password"` |
+| macOS (`brew install tor`) | `tor --hash-password "your-password"` |
+| Windows (Tor Expert Bundle) | `.\tor.exe --hash-password "your-password"` |
+| Windows (Tor Browser) | `"%ProgramFiles%\Tor Browser\Browser\TorBrowser\Tor\tor.exe" --hash-password "your-password"` |
+| Docker | `docker run --rm dperson/torproxy tor --hash-password "your-password"` |
+
+Pick a long random password — it is a full-privilege credential, not a login you'll type:
+
+```bash
+openssl rand -base64 32          # or: pwsh -c "[Convert]::ToBase64String((1..32|%{Get-Random -Max 256}))"
+```
+
+### 2. Put the hash in torrc
+
+Add these lines to your `torrc`, using the **hash** from step 1:
+
+```text
 ControlPort 9051
-HashedControlPassword 16:<output of: tor --hash-password "your-password">
+HashedControlPassword 16:872860B76453A77D60CA2BB8C1A7042072093276A3D701AD684053EC4C
 SocksPort 9050
 ```
+
+Where `torrc` lives:
+
+| Platform | Path |
+| --- | --- |
+| Debian/Ubuntu | `/etc/tor/torrc` |
+| macOS (Homebrew) | `/opt/homebrew/etc/tor/torrc` or `/usr/local/etc/tor/torrc` |
+| Windows (Expert Bundle) | `<install dir>\Data\Tor\torrc` |
+| Windows (Tor Browser) | `%ProgramFiles%\Tor Browser\Browser\TorBrowser\Data\Tor\torrc` |
+
+### 3. Restart Tor
+
+```bash
+sudo systemctl restart tor        # Linux
+brew services restart tor         # macOS
+```
+
+### 4. Give the app the plaintext password
+
+The app sends the **password**, and Tor checks it against the hash. Keep it out of the
+repository — see [Secrets](#secrets):
+
+```bash
+dotnet user-secrets set "TorHttpOptions:ControlPassword" "your-password"
+```
+
+### 5. Check it works
+
+```bash
+printf 'AUTHENTICATE "your-password"\r\nGETINFO version\r\nQUIT\r\n' | nc 127.0.0.1 9051
+```
+
+`250 OK` means you're set. `515 Authentication failed` means the password doesn't match
+the hash in `torrc`; connection refused means `ControlPort` isn't enabled or Tor isn't
+running.
+
+> This package authenticates with a password. Tor's cookie authentication
+> (`CookieAuthentication 1`) is not supported yet.
 
 ## Install
 
@@ -103,6 +180,18 @@ Bound from the `TorHttpOptions` section of configuration.
     "OnionOnly": true
   }
 }
+```
+
+## Samples
+
+| Sample | Shows | Needs |
+| --- | --- | --- |
+| [`samples/HiddenServiceSample`](samples/HiddenServiceSample) | `AddTorService()` and `RunOverTorAsync()` — a minimal API published as a hidden service. | Control port + password |
+| [`samples/TorHttpClientSample`](samples/TorHttpClientSample) | `AddTorHttpClient()` — a console app fetching a `.onion` service, and the `.onion` restriction refusing the clearnet. | SocksPort only |
+
+```bash
+dotnet run --project samples/TorHttpClientSample
+dotnet run --project samples/HiddenServiceSample
 ```
 
 ## Secrets

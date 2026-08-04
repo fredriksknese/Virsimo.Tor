@@ -1,19 +1,21 @@
-using AspNetCore.Tor;
+// Publishes this web app as a Tor hidden service.
+//
+//   dotnet user-secrets set "TorHttpOptions:ControlPassword" "your-password"
+//   dotnet run
+//
+// The log prints the .onion address to open in Tor Browser.
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Publishes this app as a hidden service, and lets its .onion Host header through.
+// Registers the hidden service over Tor's control port, and allows the resulting
+// .onion address through host filtering.
 builder.AddTorService();
-
-// An HttpClient for calling other hidden services. Refuses non-.onion addresses.
-builder.Services.AddTorHttpClient();
 
 var app = builder.Build();
 
 app.MapGet("/", () => "Hello from a Tor hidden service!");
+app.MapGet("/whoami", (HttpRequest request) => $"You reached me at {request.Host}");
 
-// Fetches another hidden service through Tor, to show the client working.
-app.MapGet("/fetch", async (TorHttpClient tor, string url) => await tor.GetStringAsync(url));
-
-// Serves only over Tor: binds a random loopback port and nothing else.
+// Serves only over Tor: binds one random loopback port and nothing else.
+// Use app.Run() instead to also keep the app's normal endpoints.
 await app.RunOverTorAsync();

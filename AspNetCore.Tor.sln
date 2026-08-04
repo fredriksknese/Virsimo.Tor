@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HiddenServiceSample", "samp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AspNetCore.Tor.Tests", "tests\AspNetCore.Tor.Tests\AspNetCore.Tor.Tests.csproj", "{851CC8D8-FAF0-414C-9FF6-B4FE0355B037}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TorHttpClientSample", "samples\TorHttpClientSample\TorHttpClientSample.csproj", "{5049E5AE-AF8A-4A68-903E-0717A224E711}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{851CC8D8-FAF0-414C-9FF6-B4FE0355B037}.Release|x64.Build.0 = Release|Any CPU
 		{851CC8D8-FAF0-414C-9FF6-B4FE0355B037}.Release|x86.ActiveCfg = Release|Any CPU
 		{851CC8D8-FAF0-414C-9FF6-B4FE0355B037}.Release|x86.Build.0 = Release|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Debug|x64.Build.0 = Debug|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Debug|x86.Build.0 = Debug|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Release|x64.ActiveCfg = Release|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Release|x64.Build.0 = Release|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Release|x86.ActiveCfg = Release|Any CPU
+		{5049E5AE-AF8A-4A68-903E-0717A224E711}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
