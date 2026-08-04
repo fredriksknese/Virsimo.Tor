@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-08-04
+
+### Added
+
+- Publishing to NuGet.org from GitHub Actions with Trusted Publishing (OIDC), so no
+  long-lived API key is stored. Triggered by pushing a `v*` tag.
+
+### Removed
+
+- The API-key based release workflow, superseded by Trusted Publishing.
+
+### Changed
+
+- The samples' `UserSecretsId` values now match the package name.
+
 ## [0.2.0] - 2026-08-04
 
 ### Changed

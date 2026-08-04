@@ -28,6 +28,7 @@ coverage*.json
 # OS
 .DS_Store
 Thumbs.db
+.fuse_hidden*
 
 # Secrets - never commit real Tor credentials
 appsettings.*.Local.json

@@ -1,6 +1,6 @@
 # Virsimo.Tor
 
-> **Pre-1.0 — `0.2.0`.** The API may still change before 1.0.
+> **Pre-1.0 — `0.3.0`.** The API may still change before 1.0.
 
 Publish an ASP.NET Core app as a **Tor hidden service**, and call other `.onion` services from it.
 

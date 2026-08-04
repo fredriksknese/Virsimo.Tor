@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
-    <UserSecretsId>aspnetcore-tor-sample</UserSecretsId>
+    <UserSecretsId>virsimo-tor-sample</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
