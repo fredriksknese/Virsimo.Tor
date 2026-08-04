@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-08-04
+
+### Changed
+
+- Package author is now `Fredrik Karlsson`, matching the copyright holder.
+- CI and publish workflows use `actions/checkout@v7` and `actions/setup-dotnet@v6`,
+  clearing the Node 20 deprecation warning.
+
 ## [0.3.0] - 2026-08-04
 
 ### Added
