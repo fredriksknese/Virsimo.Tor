@@ -52,7 +52,7 @@ app.MapGet("/fetch", (TorHttpClient tor, string url) => tor.GetStringAsync(url))
 await app.RunOverTorAsync();
 ```
 
-Store the control password outside the repo:
+Store the control password outside the repo (see [Secrets](#secrets)):
 
 ```bash
 dotnet user-secrets init
@@ -104,6 +104,40 @@ Bound from the `TorHttpOptions` section of configuration.
   }
 }
 ```
+
+## Secrets
+
+Two settings are sensitive: `ControlPassword` (a full-privilege credential for the Tor
+daemon) and `PrivateKey` (whoever holds it can impersonate your `.onion` address). Neither
+belongs in `appsettings.json`.
+
+**In development — user secrets.** They live outside the project directory, so they can't
+be committed by accident:
+
+```bash
+cd samples/HiddenServiceSample          # or your own project
+dotnet user-secrets init                # adds a UserSecretsId to the .csproj
+dotnet user-secrets set "TorHttpOptions:ControlPassword" "your-password"
+dotnet user-secrets set "TorHttpOptions:PrivateKey" "<base64 key>"
+dotnet user-secrets list
+```
+
+`WebApplication.CreateBuilder` reads them automatically in the Development environment —
+no code change needed. They are stored as plain JSON under
+`%APPDATA%\Microsoft\UserSecrets\<id>\secrets.json` (`~/.microsoft/usersecrets/<id>/` on
+Linux and macOS). That keeps them out of source control; it is not encryption, so treat
+the file as sensitive.
+
+**In production — environment variables or a secret store.** Configuration keys map to
+environment variables with `__` as the separator:
+
+```bash
+export TorHttpOptions__ControlPassword='your-password'
+export TorHttpOptions__PrivateKey='<base64 key>'
+```
+
+For anything beyond a single host, prefer a real secret store (Azure Key Vault, AWS Secrets
+Manager, HashiCorp Vault, Docker/Kubernetes secrets) wired in as a configuration provider.
 
 ## Public API
 
