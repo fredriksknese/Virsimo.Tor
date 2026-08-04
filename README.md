@@ -300,4 +300,6 @@ The test suite covers the control protocol parser, the `.onion` restriction, and
 
 ## License
 
-No license has been chosen yet, which means all rights are reserved and others have no right to use this code. Add a `LICENSE` file before making the repository public.
+Copyright (c) 2026 Virsimo. **All rights reserved.** This software is proprietary: no
+permission is granted to use, copy, modify or distribute it without prior written
+permission from the copyright holder. See [LICENSE.txt](LICENSE.txt).
